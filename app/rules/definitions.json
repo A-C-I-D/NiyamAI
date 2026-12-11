@@ -1,0 +1,101 @@
+{
+  "engine_version": "1.0.0",
+  "rules": [
+    {
+      "id": "R-FSI-01",
+      "title": "Permissible Floor Space Index (FSI)",
+      "parameter_key": "fsi_permissible",
+      "proposed": "proposed_fsi",
+      "comparison": "max",
+      "unit": "ratio",
+      "mandatory": true,
+      "required_inputs": ["plot_area", "builtup_area"],
+      "topic_query": "permissible FSI floor space index basic FSI residential commercial plot area road width",
+      "corrective": "Reduce the total proposed floor area or revise the proposal so that the achieved FSI does not exceed the permissible FSI."
+    },
+    {
+      "id": "R-COV-01",
+      "title": "Permissible Ground Coverage",
+      "parameter_key": "ground_coverage_permissible",
+      "proposed": "coverage_pct",
+      "comparison": "max",
+      "unit": "%",
+      "mandatory": true,
+      "required_inputs": ["plot_area", "coverage_area"],
+      "topic_query": "permissible ground coverage percentage building footprint plot area",
+      "corrective": "Reduce the building footprint / ground coverage area so that coverage is within the permissible percentage."
+    },
+    {
+      "id": "R-SET-FRONT-01",
+      "title": "Minimum Front Setback",
+      "parameter_key": "front_setback_min",
+      "proposed": "front_setback",
+      "comparison": "min",
+      "unit": "m",
+      "mandatory": true,
+      "required_inputs": ["front_setback"],
+      "topic_query": "minimum front setback front open space road width building height",
+      "corrective": "Increase the front setback so that it meets the minimum front open space requirement."
+    },
+    {
+      "id": "R-SET-SIDE-01",
+      "title": "Minimum Side Setback",
+      "parameter_key": "side_setback_min",
+      "proposed": "side_setback",
+      "comparison": "min",
+      "unit": "m",
+      "mandatory": true,
+      "required_inputs": ["side_setback_left", "side_setback_right"],
+      "topic_query": "minimum side setback side open space building height",
+      "corrective": "Increase the side setback(s) so that the narrowest side open space meets the minimum requirement."
+    },
+    {
+      "id": "R-SET-REAR-01",
+      "title": "Minimum Rear Setback",
+      "parameter_key": "rear_setback_min",
+      "proposed": "rear_setback",
+      "comparison": "min",
+      "unit": "m",
+      "mandatory": true,
+      "required_inputs": ["rear_setback"],
+      "topic_query": "minimum rear setback rear open space building height",
+      "corrective": "Increase the rear setback so that it meets the minimum rear open space requirement."
+    },
+    {
+      "id": "R-HEIGHT-01",
+      "title": "Maximum Permissible Building Height",
+      "parameter_key": "building_height_max",
+      "proposed": "building_height",
+      "comparison": "max",
+      "unit": "m",
+      "mandatory": true,
+      "required_inputs": ["building_height"],
+      "topic_query": "maximum permissible building height road width floors",
+      "corrective": "Reduce the building height or obtain the applicable height-related approval / relaxation before proceeding."
+    },
+    {
+      "id": "R-ROAD-01",
+      "title": "Minimum Road Width",
+      "parameter_key": "road_width_min",
+      "proposed": "road_width",
+      "comparison": "min",
+      "unit": "m",
+      "mandatory": true,
+      "required_inputs": ["road_width"],
+      "topic_query": "minimum road width approach road development permission",
+      "corrective": "The plot does not abut a road of the required width; verify the approved access or the applicable relaxation before proceeding."
+    },
+    {
+      "id": "R-PARK-01",
+      "title": "Parking Requirement",
+      "parameter_key": "parking_rate_per_100sqm",
+      "proposed": "parking_provided",
+      "comparison": "parking",
+      "unit": "spaces",
+      "mandatory": true,
+      "required_inputs": ["builtup_area", "parking_provided"],
+      "topic_query": "parking requirement car spaces per 100 square metre built up area",
+      "corrective": "Provide the additional parking spaces required by the applicable parking standard, or revise the built-up area."
+    }
+  ]
+}

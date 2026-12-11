@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# Local application data (keep seed extracts)
+data/niyamai.db
+data/niyamai.db-*
+data/regulations/20*/
+data/reports/*.pdf
+data/plans/*.dxf
+data/plans/*.dwg
+data/plans/*.png
+data/plans/*.jpg
+data/plans/*.pdf
+
+# Evaluation output
+evaluation/run.json
+evaluation/last_report.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

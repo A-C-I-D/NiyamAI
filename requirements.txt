@@ -1,0 +1,20 @@
+# Core desktop + data stack (verified working on Python 3.13 / Windows)
+PySide6>=6.7
+pymupdf>=1.24
+pdfplumber>=0.11
+reportlab>=4.2
+ezdxf>=1.3
+Pillow>=10.0
+numpy>=1.26
+scikit-learn>=1.5
+python-dotenv>=1.0
+requests>=2.32.0
+
+# Optional (install only if you need them)
+# pytesseract>=0.3.10        # OCR for scanned plans (also install Tesseract binary)
+# sentence-transformers>=3.0 # Dense embeddings instead of built-in hashing embedder
+# chromadb>=0.5              # Optional external vector store adapter
+
+# Development
+pytest>=8.0
+pytest-cov>=5.0

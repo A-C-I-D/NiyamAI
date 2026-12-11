@@ -1,0 +1,196 @@
+{
+  "description": "Reproducible evaluation cases for the bundled demonstration knowledge base. Replace/augment with cases validated against official UDCPR documents before publishing research results.",
+  "retrieval": [
+    {
+      "id": "R1",
+      "query": "permissible FSI residential plot abutting road 12 m",
+      "expected_clause": "5.2"
+    },
+    {
+      "id": "R2",
+      "query": "minimum front setback open space",
+      "expected_clause": "7.1"
+    },
+    {
+      "id": "R3",
+      "query": "parking requirement car spaces per 100 square metre residential",
+      "expected_clause": "9.1"
+    },
+    {
+      "id": "R4",
+      "query": "maximum permissible building height road width 9 m",
+      "expected_clause": "8.1"
+    },
+    {
+      "id": "R5",
+      "query": "permissible ground coverage residential plot area",
+      "expected_clause": "6.1"
+    },
+    {
+      "id": "R6",
+      "query": "residential plot 1000 sq.m FSI incentive amendment",
+      "expected_text": "1.35"
+    },
+    {
+      "id": "R7",
+      "query": "minimum road width development permission",
+      "expected_clause": "8.4"
+    },
+    {
+      "id": "R8",
+      "query": "commercial building FSI road 9 m",
+      "expected_clause": "5.5"
+    }
+  ],
+  "compliance": [
+    {
+      "id": "C1",
+      "name": "Boundary-compliant residential project",
+      "project": {
+        "name": "Eval compliant",
+        "building_type": "residential",
+        "plot_area": 500.0,
+        "road_width": 15.0,
+        "floors": 4,
+        "building_height": 15.0,
+        "builtup_area": 600.0,
+        "coverage_area": 275.0,
+        "parking_provided": 6,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "fsi_permissible": "COMPLIANT",
+        "ground_coverage_permissible": "COMPLIANT",
+        "front_setback_min": "COMPLIANT",
+        "side_setback_min": "COMPLIANT",
+        "rear_setback_min": "COMPLIANT",
+        "building_height_max": "COMPLIANT",
+        "road_width_min": "COMPLIANT",
+        "parking_rate_per_100sqm": "COMPLIANT"
+      },
+      "expected_overall": "COMPLIANT"
+    },
+    {
+      "id": "C2",
+      "name": "FSI and parking violations",
+      "project": {
+        "name": "Eval FSI violation",
+        "building_type": "residential",
+        "plot_area": 500.0,
+        "road_width": 15.0,
+        "floors": 4,
+        "building_height": 12.0,
+        "builtup_area": 800.0,
+        "coverage_area": 275.0,
+        "parking_provided": 6,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "fsi_permissible": "NON_COMPLIANT",
+        "parking_rate_per_100sqm": "NON_COMPLIANT",
+        "ground_coverage_permissible": "COMPLIANT"
+      },
+      "expected_overall": "NON_COMPLIANT"
+    },
+    {
+      "id": "C3",
+      "name": "Missing built-up area",
+      "project": {
+        "name": "Eval missing area",
+        "building_type": "residential",
+        "plot_area": 500.0,
+        "road_width": 15.0,
+        "floors": 4,
+        "building_height": 12.0,
+        "coverage_area": 275.0,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "fsi_permissible": "INCOMPLETE",
+        "parking_rate_per_100sqm": "INCOMPLETE"
+      },
+      "expected_overall": "INCOMPLETE"
+    },
+    {
+      "id": "C4",
+      "name": "Height violation",
+      "project": {
+        "name": "Eval height violation",
+        "building_type": "residential",
+        "plot_area": 500.0,
+        "road_width": 15.0,
+        "floors": 5,
+        "building_height": 18.0,
+        "builtup_area": 600.0,
+        "coverage_area": 275.0,
+        "parking_provided": 6,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "building_height_max": "NON_COMPLIANT"
+      },
+      "expected_overall": "NON_COMPLIANT"
+    },
+    {
+      "id": "C5",
+      "name": "Narrow road with unavailable FSI evidence",
+      "project": {
+        "name": "Eval narrow road",
+        "building_type": "residential",
+        "plot_area": 500.0,
+        "road_width": 8.0,
+        "floors": 3,
+        "building_height": 10.0,
+        "builtup_area": 500.0,
+        "coverage_area": 250.0,
+        "parking_provided": 5,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "road_width_min": "NON_COMPLIANT",
+        "fsi_permissible": "UNABLE_TO_DETERMINE"
+      },
+      "expected_overall": "NON_COMPLIANT"
+    },
+    {
+      "id": "C6",
+      "name": "Compliant commercial project",
+      "project": {
+        "name": "Eval commercial",
+        "building_type": "commercial",
+        "plot_area": 500.0,
+        "road_width": 10.0,
+        "floors": 4,
+        "building_height": 12.0,
+        "builtup_area": 600.0,
+        "coverage_area": 250.0,
+        "parking_provided": 9,
+        "front_setback": 3.0,
+        "side_setback_left": 2.0,
+        "side_setback_right": 2.0,
+        "rear_setback": 2.0
+      },
+      "expected": {
+        "fsi_permissible": "COMPLIANT",
+        "ground_coverage_permissible": "COMPLIANT",
+        "parking_rate_per_100sqm": "COMPLIANT"
+      },
+      "expected_overall": "COMPLIANT"
+    }
+  ]
+}
